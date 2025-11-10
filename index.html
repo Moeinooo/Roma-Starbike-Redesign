@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roma STARBIKE — E‑Bike Tours in Rome | Official Homepage (Redesign)</title>
+  <meta name="description" content="Book small‑group or private e‑bike tours in Rome. Explore the city center and the Ancient Appian Way with expert local guides. Free equipment, family‑friendly." />
+  <link rel="canonical" href="https://www.romastarbike.com/" />
+  <link rel="alternate" hreflang="en" href="https://www.romastarbike.com/" />
+  <link rel="alternate" hreflang="it" href="https://www.romastarbike.com/it/" />
+  <meta property="og:title" content="Roma STARBIKE — E‑Bike Tours in Rome" />
+  <meta property="og:description" content="Discover Rome effortlessly by e‑bike. Small groups and private tours with expert local guides near the Colosseum." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.romastarbike.com/" />
+  <meta name="theme-color" content="#121826" />
+  <style>
+    :root{
+      --bg:#0c1220; --bg-soft:#0f1424; --card:#141b2f; --text:#ecf1ff; --muted:#b8c2de; --accent:#4db3ff; --accent-2:#00d08f; --warn:#ffd966; --danger:#ff5d6c; --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35)
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color:var(--text); background:
+      radial-gradient(1000px 600px at -10% -20%, #17345d 0%, rgba(23,52,93,0) 60%),
+      radial-gradient(800px 500px at 110% 0%, #0a3a2c 0%, rgba(10,58,44,0) 55%),
+      var(--bg);
+      line-height:1.55
+    }
+    a{color:var(--accent); text-decoration:none}
+    img{max-width:100%; height:auto;}
+    .container{width:min(1200px,92vw); margin-inline:auto}
+    .visually-hidden{position:absolute!important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap}
+
+    /* Promo banner with auto-expiry */
+    .promo{display:none; place-items:center; gap:.8rem; padding:.6rem .9rem; background:linear-gradient(90deg, rgba(255,217,102,.15), rgba(77,179,255,.12)); border-bottom:1px solid rgba(255,255,255,.08)}
+    .promo.active{display:grid}
+    .promo .code{font-weight:800; background:#1b2a48; padding:.25rem .6rem; border-radius:999px; border:1px solid rgba(255,255,255,.15)}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.2) blur(10px); background:rgba(12,18,32,.6); border-bottom:1px solid rgba(255,255,255,.08)}
+    .bar{display:grid; grid-template-columns:auto 1fr auto; gap:1rem; align-items:center; padding:.7rem 0}
+    .brand{display:flex; align-items:center; gap:.7rem}
+    .logo{width:44px; height:44px; border-radius:50%; background:conic-gradient(from 210deg,#47b2ff,#00cf90,#47b2ff); box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+    .brand h1{font-size:1.06rem; margin:0}
+    nav ul{display:flex; gap:1rem; list-style:none; padding:0; margin:0}
+    nav a{color:var(--text); opacity:.9}
+    nav a:hover{opacity:1}
+    .cta-book{display:inline-flex; align-items:center; gap:.5rem; padding:.7rem 1rem; border-radius:14px; background:linear-gradient(180deg,#8fd5ff,#4db3ff); color:#0b1222; font-weight:800; border:1px solid rgba(255,255,255,.12)}
+    .lang{font-size:.9rem; color:var(--muted)}
+    .contact-mini{font-size:.9rem; color:var(--muted)}
+
+    /* Mobile nav */
+    .hamb{display:none; background:none; border:0; color:var(--text); font-size:1.1rem}
+    @media (max-width: 900px){
+      .bar{grid-template-columns:auto auto 1fr auto}
+      nav{display:none}
+      nav.open{display:block}
+      nav ul{flex-direction:column; padding:.75rem 0}
+      .hamb{display:inline}
+    }
+
+    /* Hero */
+    .hero{padding:3.6rem 0 2.4rem}
+    .hero .wrap{display:grid; grid-template-columns: 1.1fr .9fr; gap:1.5rem; align-items:center}
+    .chip{display:inline-block; padding:.4rem .7rem; border-radius:999px; background:#0f213f; color:#bcd6ff; border:1px solid rgba(72,178,255,.25)}
+    .hero h2{font-size:clamp(2rem,3vw + 1.1rem,3.1rem); line-height:1.1; margin:.4rem 0 1rem}
+    .hero p{color:var(--muted)}
+    .actions{display:flex; gap:.75rem; flex-wrap:wrap}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); padding:1rem; border-radius:var(--radius); box-shadow:var(--shadow)}
+    .hero img{width:100%; height:360px; object-fit:cover; border-radius:var(--radius)}
+    .trust{display:flex; gap:1rem; align-items:center; margin-top:.9rem; font-size:.95rem; color:var(--muted)}
+    .trust .badge{display:inline-flex; gap:.4rem; align-items:center; padding:.35rem .6rem; border:1px solid rgba(255,255,255,.12); border-radius:999px}
+
+    /* Tours */
+    section{padding:2.6rem 0}
+    h3.section{font-size:1.6rem; margin:0 0 1rem}
+    .grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem}
+    .tour{display:flex; flex-direction:column}
+    .tour .thumb{width:100%; height:200px; border-radius:14px; object-fit:cover;}
+    .meta{display:flex; justify-content:space-between; gap:.5rem; color:var(--muted); font-size:.95rem; margin:.4rem 0}
+    .price{font-weight:800; color:#cfe7ff}
+    .btn{display:inline-flex; align-items:center; gap:.45rem; padding:.7rem 1rem; border-radius:12px; border:1px solid rgba(255,255,255,.12); color:var(--text)}
+    .btn.primary{background:linear-gradient(180deg,#8fd5ff,#4db3ff); color:#081122; font-weight:800}
+
+    /* Features / Why */
+    .features{display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem}
+    .feature{padding:1rem}
+    .muted{color:var(--muted)}
+
+    /* CTA */
+    .cta{display:flex; justify-content:space-between; align-items:center; gap:1rem; background:linear-gradient(180deg, rgba(0,208,143,.09), rgba(72,178,255,.05)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:1.2rem 1.4rem}
+
+    /* Footer */
+    footer{padding:2.2rem 0 3rem; color:var(--muted)}
+    .cols{display:grid; grid-template-columns: 1fr 1fr; gap:1rem}
+
+    @media (max-width: 960px){
+      .hero .wrap{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr}
+      .cols{grid-template-columns:1fr}
+    }
+
+    /* Sticky mobile booking bar */
+    .sticky-book{position:sticky; bottom:0; z-index:40; padding:.6rem; background:rgba(12,18,32,.85); border-top:1px solid rgba(255,255,255,.08); display:none}
+    .sticky-book .cta-book{width:100%; justify-content:center}
+    @media (max-width: 900px){ .sticky-book{display:block} }
+  </style>
+</head>
+<body>
+  <!-- PROMO: auto‑expires via data-expiry, so it never shows outdated messages -->
+  <div class="promo" id="promo" role="region" aria-live="polite" aria-label="Promotion" data-expiry="2025-11-10T23:59:59+01:00">
+    <span>Special: <strong>10% off</strong> selected tours booked today</span>
+    <span class="code" aria-label="discount code">STAR10</span>
+    <span class="muted">(applies at checkout · auto‑hides after expiry)</span>
+  </div>
+
+  <header>
+    <div class="container bar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1 class="site-title">Roma STARBIKE</h1>
+      </div>
+      <button class="hamb" id="hamb" aria-controls="mainnav" aria-expanded="false">☰ Menu</button>
+      <nav id="mainnav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#tours">Tours</a></li>
+          <li><a href="#why">Why us</a></li>
+          <li><a href="#why-ebike">Why e‑bike</a></li>
+          <li><a href="#faqs">FAQs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cta-book" href="#tours" aria-label="Book a Rome e‑bike tour">Book Now</a>
+    </div>
+    <div class="container" style="padding-bottom:.6rem; display:flex; justify-content:space-between; align-items:center; gap:1rem">
+      <div class="contact-mini">Mob: <a href="tel:+393756261525" aria-label="Call us">+39 375 6261525</a> · Mail: <a href="mailto:info@romastarbike.com">info@romastarbike.com</a></div>
+      <div class="lang">EN · <a href="#" lang="it">IT</a></div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container wrap">
+      <div>
+        <span class="chip">Near the Colosseum</span>
+        <h2 id="hero-title">Discover Rome effortlessly by e‑bike</h2>
+        <p>Small groups, expert local guides, premium e‑bikes. See more, feel fresh, and skip the crowds.</p>
+        <div class="actions">
+          <a class="cta-book" href="#tours">Check availability</a>
+          <a class="btn" href="#contact">Ask a question</a>
+        </div>
+        <div class="trust" aria-label="Trust and safety">
+          <span class="badge" title="Family friendly">👨‍👩‍👧 Family‑friendly</span>
+          <span class="badge" title="Free equipment">🪖 Equipment included</span>
+          <span class="badge" title="Easy cancel">↺ Free cancellation (policy)</span>
+        </div>
+      </div>
+      <div class="card">
+        <picture>
+          <source type="image/avif" srcset="https://images.unsplash.com/photo-1520409364224-634a28910702?auto=format&fit=crop&w=1600&q=70&fm=avif" />
+          <source type="image/webp" srcset="https://images.unsplash.com/photo-1520409364224-634a28910702?auto=format&fit=crop&w=1600&q=70&fm=webp" />
+          <img loading="eager" width="1200" height="360" alt="Couple on e‑bikes near the Colosseum at golden hour" src="https://images.unsplash.com/photo-1520409364224-634a28910702?auto=format&fit=crop&w=1600&q=70" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tours grid with clear price & duration -->
+  <section id="tours" aria-labelledby="tours-title">
+    <div class="container">
+      <h3 class="section" id="tours-title">Popular Tours</h3>
+      <div class="grid">
+        <article class="card tour" itemscope itemtype="https://schema.org/Product">
+          <picture>
+            <source type="image/webp" srcset="https://images.unsplash.com/photo-1543344499-a66ffeaf2293?auto=format&fit=crop&w=1600&q=70&fm=webp" />
+            <img class="thumb" loading="lazy" width="400" height="200" alt="Rome illuminated at night—e‑bike tour" src="https://images.unsplash.com/photo-1543344499-a66ffeaf2293?auto=format&fit=crop&w=1600&q=70" />
+          </picture>
+          <h4 itemprop="name">Rome by Night e‑bike Tour <span class="muted">(Pizza option)</span></h4>
+          <div class="meta"><span class="muted">~3 hours</span> <span class="price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">from €<span itemprop="price">50</span></span></div>
+          <p class="muted" itemprop="description">City sightseeing by electric bike at sunset; admire Rome’s landmarks beautifully lit after dark.</p>
+          <a class="btn primary" href="#" aria-label="Book Rome by Night e‑bike Tour">Book</a>
+        </article>
+
+        <article class="card tour" itemscope itemtype="https://schema.org/Product">
+          <picture>
+            <source type="image/webp" srcset="https://images.unsplash.com/photo-1548588688-c109b9d257ab?auto=format&fit=crop&w=1600&q=70&fm=webp" />
+            <img class="thumb" loading="lazy" width="400" height="200" alt="Daytime view of Rome—e‑bike day tour" src="https://images.unsplash.com/photo-1548588688-c109b9d257ab?auto=format&fit=crop&w=1600&q=70" />
+          </picture>
+          <h4 itemprop="name">Rome in 1 Day e‑bike Tour <span class="muted">with Lunch</span></h4>
+          <div class="meta"><span class="muted">full‑day</span> <span class="price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">from €<span itemprop="price">100</span></span></div>
+          <p class="muted" itemprop="description">See Rome’s highlights in one day and enjoy a lunch with Roman specialties.</p>
+          <a class="btn primary" href="#" aria-label="Book Rome in 1 Day e‑bike Tour">Book</a>
+        </article>
+
+        <article class="card tour" itemscope itemtype="https://schema.org/Product">
+          <picture>
+            <source type="image/webp" srcset="https://images.unsplash.com/photo-1594890739466-0f3487118d8e?auto=format&fit=crop&w=1600&q=70&fm=webp" />
+            <img class="thumb" loading="lazy" width="400" height="200" alt="Ancient Appian Way with aqueducts—e‑bike tour" src="https://images.unsplash.com/photo-1594890739466-0f3487118d8e?auto=format&fit=crop&w=1600&q=70" />
+          </picture>
+          <h4 itemprop="name">Appian Way e‑bike Underground Adventure <span class="muted">with Catacombs</span></h4>
+          <div class="meta"><span class="muted">~4 hours</span> <span class="price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">from €<span itemprop="price">75</span></span></div>
+          <p class="muted" itemprop="description">Ride the ancient Via Appia, explore catacombs and a Roman quarry ~12m underground.</p>
+          <a class="btn primary" href="#" aria-label="Book Appian Way Underground Adventure e‑bike Tour">Book</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section id="why" style="background:var(--bg-soft); border-top:1px solid rgba(255,255,255,.06); border-bottom:1px solid rgba(255,255,255,.06)" aria-labelledby="why-title">
+    <div class="container">
+      <h3 class="section" id="why-title">Why choose our Rome bike tours</h3>
+      <div class="features">
+        <div class="feature card">
+          <h5>Discover Rome with Our E‑Bike Tour</h5>
+          <p class="muted">Cover more ground with ease and comfort. Access traffic‑restricted zones by bike and skip long walks under the Roman sun.</p>
+        </div>
+        <div class="feature card">
+          <h5>The Benefits of E‑Bikes</h5>
+          <p class="muted">Fast, ecological, and cost‑effective. Enjoy the city while the motor does the heavy lifting.</p>
+        </div>
+        <div class="feature card">
+          <h5>Family Friendly</h5>
+          <p class="muted">Child seats and trailer bikes available so everyone can join the adventure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why E‑Bike features -->
+  <section id="why-ebike" aria-labelledby="why-ebike-title">
+    <div class="container">
+      <h3 class="section" id="why-ebike-title">Why tour Rome on an Electric Bike</h3>
+      <div class="grid">
+        <div class="card feature"><h5>Monuments</h5><p class="muted">You won’t miss Rome’s characteristic monuments along our routes.</p></div>
+        <div class="card feature"><h5>Antipollution</h5><p class="muted">The most ecological way to move around a big city like Rome.</p></div>
+        <div class="card feature"><h5>Equipment</h5><p class="muted">Helmet, coat and bicycle included—enjoy a stress‑free day!</p></div>
+        <div class="card feature"><h5>Hassle‑free</h5><p class="muted">Pedal‑assist means reduced effort. Keep the fun, lose the strain.</p></div>
+        <div class="card feature"><h5>High‑quality bicycles</h5><p class="muted">Modern, reliable e‑bikes for a smooth ride.</p></div>
+        <div class="card feature"><h5>Small groups</h5><p class="muted">Typically 10–12 people to keep it personal.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs (short) -->
+  <section id="faqs" aria-labelledby="faqs-title">
+    <div class="container">
+      <h3 class="section" id="faqs-title">FAQs</h3>
+      <div class="grid">
+        <div class="card feature"><h5>Where do tours begin?</h5><p class="muted">All tours start near the Colosseum. You’ll receive full joining details after booking.</p></div>
+        <div class="card feature"><h5>What’s included?</h5><p class="muted">E‑bike, helmet and rain poncho. Our guides help you feel comfortable and safe.</p></div>
+        <div class="card feature"><h5>Bad weather?</h5><p class="muted">We’ll try to postpone first; otherwise we’ll reschedule as soon as possible.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Big CTA -->
+  <section id="contact" style="padding-top:0">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h4 style="margin:.2rem 0 .3rem">Want to know more?</h4>
+          <p class="muted" style="margin:0">Not sure which tour to choose? We’re happy to help.</p>
+        </div>
+        <p style="margin:0"><a class="cta-book" href="mailto:info@romastarbike.com">Contact us</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with consistent NAP -->
+  <footer>
+    <div class="container cols">
+      <div>
+        <strong>Roma Star Bike S.r.l.</strong><br />
+        <span class="muted">Bike tours · e‑bike rental · luggage storage</span><br />
+        <address style="font-style:normal; margin-top:.4rem">Via dei SS. Quattro, 58 · 00184 Roma (RM), Italy</address>
+      </div>
+      <div style="text-align:right">
+        <a href="tel:+393756261525">+39 375 6261525</a> · <a href="mailto:info@romastarbike.com">info@romastarbike.com</a><br />
+        <span class="muted">© Roma Star Bike S.r.l.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky booking on mobile -->
+  <div class="sticky-book">
+    <div class="container"><a class="cta-book" href="#tours">Book your tour</a></div>
+  </div>
+
+  <!-- Structured data: Organization + 3 featured tours + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Roma Star Bike S.r.l.",
+    "url": "https://www.romastarbike.com/",
+    "telephone": "+39 375 6261525",
+    "email": "info@romastarbike.com",
+    "address": {
+      "@type":"PostalAddress",
+      "streetAddress":"Via dei SS. Quattro, 58",
+      "addressLocality":"Roma",
+      "postalCode":"00184",
+      "addressRegion":"RM",
+      "addressCountry":"IT"
+    },
+    "sameAs": [
+      "https://www.facebook.com/romastarbike/",
+      "https://www.instagram.com/romastarbike/",
+      "https://www.tripadvisor.com/Attraction_Review-g187791-d14142034-Reviews-Roma_Starbike-Rome_Lazio.html"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "Product",
+        "name": "Rome by Night e‑bike Tour",
+        "description": "City sightseeing by electric bike at sunset; admire Rome’s landmarks beautifully lit after dark.",
+        "offers": {"@type":"Offer","price":"50","priceCurrency":"EUR"}
+      },
+      {
+        "@type": "Product",
+        "name": "Rome in 1 Day e‑bike Tour with Lunch",
+        "description": "See Rome’s highlights in one day and enjoy a lunch with Roman specialties.",
+        "offers": {"@type":"Offer","price":"100","priceCurrency":"EUR"}
+      },
+      {
+        "@type": "Product",
+        "name": "Appian Way e‑bike Underground Adventure with Catacombs",
+        "description": "Ride the ancient Via Appia, explore catacombs and a Roman quarry.",
+        "offers": {"@type":"Offer","price":"75","priceCurrency":"EUR"}
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Where do tours begin?","acceptedAnswer":{"@type":"Answer","text":"All tours start near the Colosseum. You’ll receive full joining details after booking."}},
+      {"@type":"Question","name":"What’s included?","acceptedAnswer":{"@type":"Answer","text":"E‑bike, helmet and rain poncho. Our guides help you feel comfortable and safe."}},
+      {"@type":"Question","name":"What about bad weather?","acceptedAnswer":{"@type":"Answer","text":"We’ll try to postpone first; otherwise we’ll reschedule as soon as possible."}}
+    ]
+  }
+  </script>
+
+  <script>
+    // Mobile nav toggle
+    const hamb = document.getElementById('hamb');
+    const nav  = document.getElementById('mainnav');
+    hamb?.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      hamb.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Auto-hide expired promo
+    (function(){
+      const el = document.getElementById('promo');
+      if(!el) return;
+      const exp = el.dataset.expiry ? new Date(el.dataset.expiry) : null;
+      const now = new Date();
+      const active = !exp || now < exp;
+      if(active) el.classList.add('active');
+      else el.remove();
+    })();
+  </script>
+</body>
+</html>
